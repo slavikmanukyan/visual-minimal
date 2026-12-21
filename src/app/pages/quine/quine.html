@@ -1,0 +1,76 @@
+<app-method-layout
+  eyebrow="Մեթոդ 2"
+  heading="Կվայնի մեթոդ և իմպլիկանտային մատրից"
+  (solve)="solve()"
+>
+  <span lead>
+    Սկսելով ԴԿՆՁ-ից՝ համեմատում ենք կոնյունկցիաների բոլոր զույգերը և սոսնձում նրանց, որոնք
+    տարբերվում են միայն մեկ փոփոխականով (x·A + x̄·A = A)։ Երբ այլևս սոսնձվող զույգեր չկան, ստանում
+    ենք կրճատ ԴՆՁ-ն (ԿԴՆՁ), իսկ իմպլիկանտային մատրիցից ընտրում ենք մինիմալ ծածկույթը։
+  </span>
+
+  @if (result(); as r) {
+    <app-step [number]="1" heading="Կիրառելով Կվայնի մեթոդը՝ ստանանք ֆունկցիայի ԿԴՆՁ տեսքը">
+      @for (stage of r.stages; track $index; let first = $first, last = $last) {
+        <div class="stage">
+          <p class="stage-title">
+            Փուլ {{ $index + 1 }}.
+            @if (first) {
+              ելման ֆունկցիայի կոնյունկցիաների սոսնձման հնարավորությունների ստուգումը
+            } @else {
+              ստացված ֆունկցիայի կոնյունկցիաների սոսնձման ստուգումը նույն ալգորիթմով
+            }
+          </p>
+          <ol class="terms">
+            @for (t of stage.terms; track t; let i = $index) {
+              <li [class.glued]="stage.glued[i]">
+                <app-term [cube]="t" />
+                @if (stage.glued[i]) {
+                  <sup>*</sup>
+                }
+              </li>
+            }
+          </ol>
+          @let glued = gluedPairs(stage);
+          @if (glued.length) {
+            <ul class="pairs">
+              @for (p of glued; track $index) {
+                <li>
+                  {{ p.a + 1 }}<sup>*</sup> – {{ p.b + 1 }}<sup>*</sup>
+                  <span class="arrow">→</span>
+                  <app-term [cube]="p.result!" />
+                </li>
+              }
+            </ul>
+            <p class="muted small">
+              Ստուգված է {{ stage.pairs.length }} զույգ, որոնցից {{ glued.length }}-ը սոսնձվում են։
+            </p>
+          }
+          @if (last) {
+            <p>
+              Ստուգվող ֆունկցիայի կոնյունկցիաներից ոչ մեկը չի սոսնձվում, հետևաբար ԿԴՆՁ-ն կունենա
+              հետևյալ տեսքը՝
+            </p>
+            <p class="formula final"><app-formula [terms]="r.primes" [n]="r.n" /></p>
+          } @else {
+            <p>
+              Հետևաբար՝
+              <span class="formula next"><app-formula [terms]="stage.next" [n]="r.n" /></span>
+            </p>
+          }
+        </div>
+      }
+    </app-step>
+
+    @if (r.selection; as sel) {
+      <app-step [number]="2" heading="Ստացվածի համար կազմենք իմպլիկանտային մատրիցը">
+        <app-implicant-table [selection]="sel" />
+      </app-step>
+      <app-step [number]="3" heading="Ընտրենք մինիմալ ծածկույթը">
+        <app-cover-selection [selection]="sel" />
+      </app-step>
+    }
+
+    <app-result-card [cover]="r.cover" [n]="r.n" />
+  }
+</app-method-layout>

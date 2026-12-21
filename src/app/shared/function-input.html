@@ -1,0 +1,39 @@
+<div class="vars" role="radiogroup" aria-label="Փոփոխականների քանակը">
+  <span class="label">Փոփոխականների քանակը՝</span>
+  @for (c of counts; track c) {
+    <button
+      type="button"
+      role="radio"
+      class="chip"
+      [class.active]="store.n() === c"
+      [attr.aria-checked]="store.n() === c"
+      (click)="store.setVariables(c)"
+    >
+      {{ c }}
+    </button>
+  }
+</div>
+
+<div class="table" [class.wide]="store.n() >= 5" [class.extra-wide]="store.n() === 6">
+  @for (row of store.rows(); track row; let i = $index) {
+    <button
+      type="button"
+      class="row"
+      [class.on]="store.isOn(row)"
+      [attr.aria-pressed]="store.isOn(row)"
+      [attr.aria-label]="'f(' + row + ') = ' + (store.isOn(row) ? 1 : 0)"
+      (click)="store.toggle(row)"
+    >
+      <span class="idx">{{ i }}</span>
+      <span class="args bin">{{ row }}</span>
+      <span class="val">{{ store.isOn(row) ? 1 : 0 }}</span>
+    </button>
+  }
+</div>
+
+<div class="actions">
+  <button type="button" class="btn" (click)="store.clear()">Մաքրել</button>
+  <button type="button" class="btn" (click)="store.invert()">Շրջել</button>
+  <button type="button" class="btn" (click)="store.randomize()">Պատահական</button>
+</div>
+<p class="hint muted">Սեղմեք տողի վրա՝ ֆունկցիայի արժեքը 0-ից 1 և հակառակը փոխելու համար։</p>

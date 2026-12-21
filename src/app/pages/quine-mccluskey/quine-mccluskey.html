@@ -1,0 +1,59 @@
+<app-method-layout eyebrow="Մեթոդ 3" heading="Կվայն–Մակ-Կլասկիի մեթոդ" (solve)="solve()">
+  <span lead>
+    Կվայնի մեթոդի արագացված տարբերակը։ Կոնյունկցիաները գրում ենք երկուական կոդով և խմբավորում ըստ
+    մեկերի թվի. սոսնձվել կարող են միայն հարևան խմբերի անդամները, ուստի բոլոր զույգերը ստուգելու
+    կարիք չկա։
+  </span>
+
+  @if (result(); as r) {
+    <app-step [number]="1" heading="Կատարենք ԴԿՆՁ կոնյունկցիաների վերակոդավորումը">
+      <p class="formula"><app-formula [terms]="r.ones" [n]="r.n" [binary]="true" /></p>
+    </app-step>
+
+    <app-step [number]="2" heading="Միավորենք կոնյունկցիաները ըստ մեկերի թվի">
+      <p class="muted">
+        Սոսնձվող կոնյունկցիաները փնտրում ենք հարևան խմբերում և նշում <sup>*</sup>-ով։ Չնշվածները
+        պարզ իմպլիկանտներ են։
+      </p>
+      @for (stage of r.stages; track $index; let first = $first) {
+        <div class="stage">
+          <p class="stage-title">
+            Փուլ {{ $index + 1 }}.
+            @if (!first) {
+              նախորդ փուլից հետո կարելի է գոյացնել հետևյալ խմբերը՝
+            }
+          </p>
+          <div class="groups">
+            @for (group of stage.groups; track $index; let k = $index) {
+              @if (group.length) {
+                <div class="group">
+                  <span class="group-label">{{ k }} մեկ</span>
+                  @for (i of group; track i) {
+                    <!-- prettier-ignore -->
+                    <span class="bin cell" [class.glued]="stage.glued[i]">{{ stage.terms[i] }}@if (stage.glued[i]) {<sup>*</sup>}</span>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+      <p>
+        Սոսնձման հնարավորությունների ստուգումը ցույց է տալիս, որ այլևս սոսնձվող կոնյունկցիաներ չկան։
+        Այսպիսով, ԿԴՆՁ-ի համար կստանանք՝
+      </p>
+      <p class="formula final"><app-formula [terms]="r.primes" [n]="r.n" [binary]="true" /></p>
+    </app-step>
+
+    @if (r.selection; as sel) {
+      <app-step [number]="3" heading="Ստացվածի համար կազմենք իմպլիկանտային մատրիցը">
+        <app-implicant-table [selection]="sel" [binary]="true" />
+      </app-step>
+      <app-step [number]="4" heading="Ընտրենք մինիմալ ծածկույթը">
+        <app-cover-selection [selection]="sel" />
+      </app-step>
+    }
+
+    <app-result-card [cover]="r.cover" [n]="r.n" />
+  }
+</app-method-layout>

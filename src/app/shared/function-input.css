@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.vars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.label {
+  flex-basis: 100%;
+  font-weight: 500;
+}
+
+.chip {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.table.wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.table.extra-wide {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--zero-soft);
+  color: var(--text);
+  text-align: left;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.row:hover {
+  border-color: var(--accent);
+}
+
+.row.on {
+  background: var(--one-soft);
+  border-color: color-mix(in srgb, var(--one) 45%, transparent);
+}
+
+.idx {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.val {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 6px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--zero);
+}
+
+.row.on .val {
+  background: var(--one);
+  color: white;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
