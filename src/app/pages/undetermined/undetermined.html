@@ -1,0 +1,58 @@
+<app-method-layout eyebrow="Մեթոդ 1" heading="Անորոշ գործակիցների մեթոդ" (solve)="solve()">
+  <span lead>
+    Ֆունկցիան գրում ենք բոլոր հնարավոր կոնյունկցիաների գումարի տեսքով, որոնցից յուրաքանչյուրն ունի
+    անհայտ K գործակից (0 կամ 1)։ Ճշմարտության աղյուսակի տողերը տեղադրելով՝ ստանում ենք
+    հավասարումների համակարգ, որի լուծումը տալիս է մինիմալ ԴՆՁ-ն։
+  </span>
+
+  @if (result(); as r) {
+    <app-step [number]="1" heading="Կազմենք հավասարումների համակարգը">
+      <p class="muted">
+        Յուրաքանչյուր տողի համար գրում ենք {{ r.system[0].coefficients.length }} գործակից. K-ի
+        ներքևի ինդեքսը փոփոխականների համարներն են, վերևինը՝ դրանց արժեքները տվյալ տողում։
+      </p>
+      <details [open]="r.n <= 4">
+        <summary>Ցույց տալ համակարգը ({{ r.system.length }} հավասարում)</summary>
+        <app-equation-system [equations]="r.system" />
+      </details>
+    </app-step>
+
+    <app-step [number]="2" heading="Զրոյական տողերի բոլոր գործակիցները հավասարեցնենք զրոի">
+      <p class="muted">
+        Եթե f = 0, ապա տվյալ տողի բոլոր գործակիցները 0 են։ Այդ գործակիցները ջնջում ենք մնացած բոլոր
+        հավասարումներից, իսկ զրոյական տողերը՝ համակարգից։ Կստանանք՝
+      </p>
+      <app-equation-system [equations]="r.afterZeroRows" />
+    </app-step>
+
+    <app-step [number]="3" heading="Զրոյացնենք կլանվող գործակիցները">
+      <p class="muted">
+        Եթե գործակցի կոնյունկցիան պարունակում է ավելի փոքր ռանգի ոչ զրոյական գործակցի կոնյունկցիան,
+        այն ավելորդ է (A + A·B = A)։ Մնում են միայն պարզ իմպլիկանտների գործակիցները՝
+      </p>
+      <app-equation-system [equations]="r.afterAbsorption" />
+    </app-step>
+
+    @if (r.constantOne) {
+      <app-step [number]="4" heading="Ֆունկցիան նույնաբար 1 է">
+        <p>
+          Բոլոր տողերում f = 1, ուստի ոչ մի գործակից չի զրոյանում, և մինիմալ ձևը պարզապես 1
+          հաստատունն է։
+        </p>
+      </app-step>
+    } @else if (r.selection; as sel) {
+      <app-step [number]="4" heading="Ընտրենք 1-ի հավասար գործակիցները">
+        <p class="muted">
+          Ամեն հավասարման մեջ գոնե մեկ գործակից պետք է հավասար լինի 1-ի, և ուզում ենք ամենաքիչ ու
+          ամենակարճ կոնյունկցիաները։ Սա ծածկույթի խնդիր է՝ կազմենք իմպլիկանտային մատրիցը։
+        </p>
+        <app-implicant-table [selection]="sel" />
+        <app-cover-selection [selection]="sel" />
+        <p class="muted">Մնացած բոլոր գործակիցները հավասարեցնենք 0-ի։ Կստանանք՝</p>
+        <app-equation-system [equations]="r.final" [highlight]="true" />
+      </app-step>
+    }
+
+    <app-result-card [cover]="r.cover" [n]="r.n" />
+  }
+</app-method-layout>

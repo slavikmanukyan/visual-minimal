@@ -1,0 +1,89 @@
+.stage {
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2);
+}
+
+.stage-title {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.2rem 1rem;
+  padding-left: 1.8rem;
+  margin: 0.5rem 0;
+}
+
+.terms li::marker {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.terms li.glued,
+.cell.glued {
+  color: var(--accent);
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.2rem 1rem;
+  padding-left: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.arrow {
+  color: var(--muted);
+  margin: 0 0.3em;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.formula {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.formula.next {
+  color: var(--pick);
+}
+
+.formula.final {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.groups {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.group-label {
+  min-width: 4.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cell {
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}

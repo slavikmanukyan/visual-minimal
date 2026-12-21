@@ -1,0 +1,35 @@
+<section class="hero">
+  <p class="eyebrow">Տրամաբանական ֆունկցիաների մինիմալացում</p>
+  <h1>Բարի գալուստ visual-minimal</h1>
+  <p class="lead">
+    Այստեղ կարող ես մինիմալացնել 2-ից 6 փոփոխականի տրամաբանական ֆունկցիաներ և քայլ առ քայլ տեսնել,
+    թե ինչպես է աշխատում յուրաքանչյուր մեթոդ՝ հավասարումների համակարգից մինչև իմպլիկանտային մատրից։
+  </p>
+  <div class="cta">
+    <button type="button" class="btn primary" (click)="tryExample('/matrix')">
+      Փորձել օրինակով
+    </button>
+    <a class="btn" routerLink="/indeterminate">Սկսել դատարկ աղյուսակից</a>
+  </div>
+</section>
+
+<section class="methods">
+  @for (m of methods; track m.path; let i = $index) {
+    <a class="card method" [routerLink]="m.path">
+      <span class="num">{{ i + 1 }}</span>
+      <span class="tag">{{ m.tag }}</span>
+      <h2>{{ m.title }}</h2>
+      <p class="muted">{{ m.text }}</p>
+      <span class="go">Բացել →</span>
+    </a>
+  }
+</section>
+
+<section class="card how">
+  <h2>Ինչպես օգտվել</h2>
+  <ol>
+    <li>Ընտրիր փոփոխականների քանակը և ճշմարտության աղյուսակում նշիր այն տողերը, որտեղ f = 1։</li>
+    <li>Սեղմիր «Որոշել»՝ մեթոդի բոլոր քայլերը տեսնելու համար։</li>
+    <li>Անցիր մյուս մեթոդին. նույն ֆունկցիան պահպանվում է, և կարող ես համեմատել լուծումները։</li>
+  </ol>
+</section>

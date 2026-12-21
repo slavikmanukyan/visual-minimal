@@ -1,0 +1,111 @@
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.3rem 0.45rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+thead th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+tr > :first-child {
+  border-left: 1px solid var(--border);
+}
+
+thead tr:first-child th {
+  border-top: 1px solid var(--border);
+}
+
+.corner {
+  vertical-align: bottom;
+}
+
+.col.covered-once {
+  box-shadow: inset 0 -3px 0 var(--warn);
+}
+
+.prime {
+  text-align: left;
+  font-weight: 500;
+  background: var(--surface);
+}
+
+.label {
+  display: inline-block;
+  min-width: 1.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+td.mark {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+tr.chosen > * {
+  background: var(--pick-soft);
+}
+
+tr.chosen td.mark {
+  color: var(--pick);
+}
+
+tr.essential > * {
+  background: var(--one-soft);
+}
+
+tr.essential td.mark {
+  color: var(--one);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+}
+
+.swatch.essential {
+  background: var(--one-soft);
+  border: 1px solid var(--one);
+}
+
+.swatch.chosen {
+  background: var(--pick-soft);
+  border: 1px solid var(--pick);
+}
+
+.swatch.once {
+  background: var(--warn);
+  height: 3px;
+}

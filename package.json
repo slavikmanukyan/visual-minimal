@@ -1,0 +1,51 @@
+{
+  "name": "visual-minimal",
+  "version": "2.0.0",
+  "description": "Step-by-step minimization of Boolean functions (undetermined coefficients, Quine, Quine–McCluskey), in Armenian.",
+  "license": "MIT",
+  "author": "Slavik Manukyan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slavikmanukyan/visual-minimal.git"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
+    "report": "esbuild scripts/minimality-report.ts --bundle --platform=node --format=esm --outfile=dist/scripts/minimality-report.mjs --log-level=warning && node dist/scripts/minimality-report.mjs",
+    "charts": "node scripts/charts.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "format": "prettier --write ."
+  },
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/noto-sans-armenian": "^5.3.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
