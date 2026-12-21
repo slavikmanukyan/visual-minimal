@@ -1,0 +1,167 @@
+[
+  {
+    "n": 2,
+    "label": "all 14",
+    "total": 14,
+    "before": {
+      "undetermined": {
+        "correct": 14,
+        "minimal": 14
+      },
+      "quine": {
+        "correct": 14,
+        "minimal": 14
+      },
+      "quine-mccluskey": {
+        "correct": 14,
+        "minimal": 14
+      }
+    },
+    "after": {
+      "undetermined": {
+        "correct": 14,
+        "minimal": 14
+      },
+      "quine": {
+        "correct": 14,
+        "minimal": 14
+      },
+      "quine-mccluskey": {
+        "correct": 14,
+        "minimal": 14
+      }
+    }
+  },
+  {
+    "n": 3,
+    "label": "all 254",
+    "total": 254,
+    "before": {
+      "undetermined": {
+        "correct": 254,
+        "minimal": 250
+      },
+      "quine": {
+        "correct": 254,
+        "minimal": 254
+      },
+      "quine-mccluskey": {
+        "correct": 254,
+        "minimal": 254
+      }
+    },
+    "after": {
+      "undetermined": {
+        "correct": 254,
+        "minimal": 254
+      },
+      "quine": {
+        "correct": 254,
+        "minimal": 254
+      },
+      "quine-mccluskey": {
+        "correct": 254,
+        "minimal": 254
+      }
+    }
+  },
+  {
+    "n": 4,
+    "label": "all 65,534",
+    "total": 65534,
+    "before": {
+      "undetermined": {
+        "correct": 65534,
+        "minimal": 56428
+      },
+      "quine": {
+        "correct": 65534,
+        "minimal": 64938
+      },
+      "quine-mccluskey": {
+        "correct": 65534,
+        "minimal": 64938
+      }
+    },
+    "after": {
+      "undetermined": {
+        "correct": 65534,
+        "minimal": 65534
+      },
+      "quine": {
+        "correct": 65534,
+        "minimal": 65534
+      },
+      "quine-mccluskey": {
+        "correct": 65534,
+        "minimal": 65534
+      }
+    }
+  },
+  {
+    "n": 5,
+    "label": "2,000 random",
+    "total": 2000,
+    "before": {
+      "undetermined": {
+        "correct": 2000,
+        "minimal": 1087
+      },
+      "quine": {
+        "correct": 2000,
+        "minimal": 1826
+      },
+      "quine-mccluskey": {
+        "correct": 2000,
+        "minimal": 1826
+      }
+    },
+    "after": {
+      "undetermined": {
+        "correct": 2000,
+        "minimal": 2000
+      },
+      "quine": {
+        "correct": 2000,
+        "minimal": 2000
+      },
+      "quine-mccluskey": {
+        "correct": 2000,
+        "minimal": 2000
+      }
+    }
+  },
+  {
+    "n": 6,
+    "label": "300 random",
+    "total": 300,
+    "before": {
+      "undetermined": {
+        "correct": 300,
+        "minimal": 55
+      },
+      "quine": {
+        "correct": 300,
+        "minimal": 206
+      },
+      "quine-mccluskey": {
+        "correct": 300,
+        "minimal": 206
+      }
+    },
+    "after": {
+      "undetermined": {
+        "correct": 300,
+        "minimal": 300
+      },
+      "quine": {
+        "correct": 300,
+        "minimal": 300
+      },
+      "quine-mccluskey": {
+        "correct": 300,
+        "minimal": 300
+      }
+    }
+  }
+]
