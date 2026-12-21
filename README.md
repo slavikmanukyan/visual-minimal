@@ -7,6 +7,8 @@
 An interactive teaching tool (in Armenian 🇦🇲) for the three classic textbook methods of
 finding the minimal disjunctive normal form (DNF) of a logic function of 2 to 6 variables.
 
+**[Open the app →](https://slavikmanukyan.github.io/visual-minimal/)**
+
 <img src="docs/images/home.png" alt="The home page of visual-minimal, with cards for the three methods" width="900">
 
 </div>
@@ -242,6 +244,14 @@ npm start           # http://localhost:4200
 | `npm run report` | measures how often each method is minimal, before and after the fix (takes a few minutes) |
 | `npm run charts` | redraws the SVG figures in `docs/images` from that report |
 | `npm run screenshots` | retakes the screenshots from a running build (uses Playwright) |
+
+### Deploying
+
+Every push to `master` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml):
+it runs the tests, builds with the base path `/visual-minimal/` and publishes the result to
+GitHub Pages at <https://slavikmanukyan.github.io/visual-minimal/>. Because the app uses hash
+URLs (`#/matrix`), links to any page work without server rewrites. Pages has to be set to
+**Settings → Pages → Source: GitHub Actions** once.
 
 What the tests check:
 
